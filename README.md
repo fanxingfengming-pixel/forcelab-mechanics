@@ -84,4 +84,3 @@ npm run build
 - 静态站点：`npm run build` 产物在 `dist/`，但静态托管没有 `/api/ai-tutor`，界面会自动显示离线规则引导徽章；
 - Vercel：构建命令 `npm run build`、输出目录 `dist`，`api/ai-tutor.ts` 自动作为 Serverless Function；在项目设置中配置上述三个环境变量；
 - 其他平台：可复用 `server/nodeHttp.ts` 的 `handleNodeHttp` 适配为对应运行时入口（如 Express：`app.all('/api/ai-tutor', …)`）。
-

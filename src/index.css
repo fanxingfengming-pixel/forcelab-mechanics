@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1b365d;
+  --color-brand-soft: #2b4a76;
+  --color-canvas: #f8fafc;
+  --color-hairline: #e2e8f0;
+  --color-ink: #0f172a;
+
+  --color-shear: #0284c7;
+  --color-moment: #d97706;
+  --color-defl: #4f46e5;
+
+  --font-sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-brand);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   打印 / 导出 PDF：仅保留实验报告，隐藏交互界面与报告操作栏
+   --------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .app-shell,
+  .no-print {
+    display: none !important;
+  }
+
+  .report-overlay {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .report-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .report-body {
+    padding: 0 !important;
+  }
+
+  .print-break {
+    break-inside: avoid;
+  }
+
+  table {
+    break-inside: auto;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}
+

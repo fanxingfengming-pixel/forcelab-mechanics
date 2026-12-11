@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# TypeScript 增量构建缓存
+*.tsbuildinfo
+
+# 编辑器 / 本地生成物
+.trae-html-share-packages/
+test-build-result.png
